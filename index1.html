@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QL Ấn Phẩm Trắng – Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --slate-50:#f8fafc; --slate-100:#f1f5f9; --slate-200:#e2e8f0; --slate-500:#64748b; --slate-600:#475569; --slate-700:#334155; --slate-800:#1f2937;
+      --emerald-50:#ecfdf5; --emerald-200:#a7f3d0; --emerald-600:#059669; --emerald-700:#047857;
+      --sky-50:#f0f9ff; --sky-600:#0284c7;
+      --amber-50:#fffbeb; --amber-200:#fde68a; --amber-700:#b45309;
+      --rose-50:#fff1f2; --rose-200:#fecdd3; --rose-600:#e11d48;
+    }
+    body { background: var(--slate-50); color: var(--slate-800); }
+    .rounded-2xl { border-radius: 1rem; }
+    .card-soft { border: 1px solid var(--slate-200); border-radius: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); overflow: hidden; background: #fff; }
+    .card-head { background: #f9fafb; border-bottom: 1px solid var(--slate-200); padding: .75rem 1rem; }
+    .pill { border: 1px solid var(--emerald-200); background: var(--emerald-50); color: #065f46; padding: .25rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+    .pill-rose { border-color: var(--rose-200); background: var(--rose-50); color: var(--rose-600);}
+    .pill-amber { border-color: var(--amber-200); background: var(--amber-50); color: var(--amber-700);}
+    .pill-slate { border-color: var(--slate-200); background: var(--slate-50); color: var(--slate-700);}
+    .btn-emerald { background: var(--emerald-600); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-700); color: #fff; }
+    .progress-thin { height: .75rem; border-radius: 999px; }
+    .dot { width: 20px; height: 20px; display: grid; place-items: center; border-radius: .75rem; }
+    .dot-emerald { background: var(--emerald-50); color: var(--emerald-600); }
+    .dot-sky { background: var(--sky-50); color: var(--sky-600); }
+    .dot-amber { background: var(--amber-50); color: var(--amber-700); }
+    .dot-rose { background: var(--rose-50); color: var(--rose-600); }
+    .kpi { border:1px solid var(--slate-200); border-radius:1rem; background:#fff; padding:1rem; }
+    .sidebar .nav-btn { border-radius: .75rem; padding: .5rem .75rem; border: 0; width: 100%; text-align: left; font-weight: 600; color: var(--slate-700); }
+    .sidebar .nav-btn:hover { background: var(--slate-100); }
+    .sidebar .nav-btn.active { background: var(--emerald-50); color: var(--emerald-700); }
+    .step-dot { width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; font-weight: 700; font-size: 12px; border:1px solid var(--slate-200); color: var(--slate-600); }
+    .step-dot.active { background: var(--emerald-50); color: var(--emerald-700); border-color: var(--emerald-200); }
+    .step-dot.done { background: var(--emerald-600); color: #fff; border-color: var(--emerald-600); }
+    .code { background: var(--slate-50); padding: .1rem .4rem; border-radius: .4rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .table>:not(caption)>*>* { vertical-align: middle; }
+    .sticky-head { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(6px); background: rgba(255,255,255,.8); border-bottom:1px solid var(--slate-200); height:56px; }
+    .muted { color: var(--slate-600); }
+
+    /* === STYLE BOOSTER === */
+    :root{
+      --emerald-grad: linear-gradient(135deg, #34d399, #059669);
+      --sky-grad: linear-gradient(135deg, #60a5fa, #0284c7);
+      --rose-grad: linear-gradient(135deg, #fca5a5, #e11d48);
+      --amber-grad: linear-gradient(135deg, #fcd34d, #b45309);
+    }
+    @media (prefers-reduced-motion:no-preference){
+      .animate { animation-duration: .6s; animation-timing-function: ease; animation-fill-mode: both; }
+      @keyframes fadeUp { from {opacity:0; transform: translateY(14px)} to {opacity:1; transform: translateY(0)} }
+      @keyframes fadeSlide { from {opacity:0; transform: translateY(8px) scale(.98)} to {opacity:1; transform: translateY(0) scale(1)} }
+      @keyframes pulse { 0%{transform:scale(1); opacity:1} 70%{transform:scale(1.2); opacity:.4} 100%{transform:scale(1); opacity:1} }
+      @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+    }
+    .sticky-head{ background: linear-gradient( to right, rgba(255,255,255,.75), rgba(255,255,255,.6) ); backdrop-filter: blur(10px); box-shadow: 0 6px 18px rgba(2,8,23,.06); }
+    header .badge{ animation: pulse 1.6s ease-in-out infinite; }
+    .card-soft{ transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; box-shadow: 0 6px 20px rgba(2,8,23,.04); }
+    .card-soft:hover{ transform: translateY(-2px); box-shadow: 0 14px 32px rgba(2,8,23,.08); border-color: #d1d5db; }
+    .kpi{ position: relative; overflow: hidden; }
+    .kpi::after{ content:""; position:absolute; inset:auto -40% -120% -40%; height:140%; background: linear-gradient(90deg, transparent, rgba(16,185,129,.12), transparent); filter: blur(18px); animation: shimmer 3s linear infinite; background-size: 200% 100%; }
+    .kpi:hover{ transform: translateY(-2px); box-shadow: 0 16px 38px rgba(2,8,23,.10); }
+    .pill{ box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 2px rgba(16,185,129,.08); }
+    .pill-rose{ box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 2px rgba(225,29,72,.08); }
+    .pill-amber{ box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 2px rgba(180,83,9,.10); }
+    .sidebar .nav-btn.active{ background-image: var(--emerald-grad); color: #fff; }
+    .btn-emerald{ background-image: var(--emerald-grad); box-shadow: 0 8px 18px rgba(16,185,129,.25); border: 0; }
+    .btn-emerald:hover{ filter: brightness(.98); transform: translateY(-1px); }
+    .btn{ position: relative; overflow: hidden; }
+    .ripple{ position:absolute; border-radius:999px; transform:translate(-50%,-50%); pointer-events:none; width:6px;height:6px; background:rgba(255,255,255,.7); animation: ripple .6s ease-out forwards; }
+    @keyframes ripple{ from{opacity:.6; transform:translate(-50%,-50%) scale(1)} to{opacity:0; transform:translate(-50%,-50%) scale(24)} }
+    .table tbody tr{ transition: background-color .2s ease; }
+    .table tbody tr:hover{ background: #f8fafc; }
+    .bg-success, .bg-info{ transition: width .9s cubic-bezier(.2,.8,.2,1); background-image: var(--emerald-grad) !important; }
+    .bg-info{ background-image: var(--sky-grad) !important; }
+    .step-dot{ transition: all .2s ease }
+    .step-dot.active{ box-shadow: 0 0 0 3px rgba(16,185,129,.15) }
+    .step-dot.done{ box-shadow: 0 0 0 3px rgba(16,185,129,.15) }
+    main section:not(.d-none){ animation: fadeSlide .45s ease both; }
+    .code{ border:1px dashed var(--slate-200); }
+    .pill-amber{ background-image: var(--amber-grad); color:#fff; border:0; }
+    .pill-rose{ background-image: var(--rose-grad); color:#fff; border:0; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="sticky-head">
+    <div class="container-xxl h-100 d-flex align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2 pe-3 me-2 border-end">
+        <div style="width:20px;height:20px;background:var(--emerald-700);border-radius:.2rem"></div>
+        <strong>QL Ấn Phẩm Trắng</strong>
+      </div>
+      <div class="d-none d-md-flex flex-grow-1">
+        <div class="position-relative w-100" style="max-width: 560px;">
+          <span class="position-absolute" style="left:12px; top:9px; color:#9aa3b2">🔎</span>
+          <input class="form-control ps-5" placeholder="Tìm kiếm phiếu, seri, đơn vị..." />
+        </div>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <!-- (Removed bell icon & logic as requested) -->
+
+        <!-- PHẦN 1: Dropdown chọn quyền -->
+        <div class="dropdown">
+          <button id="roleDropdown" class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Tài khoản kho
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#" data-role="unit">Tài khoản đơn vị</a></li>
+            <li><a class="dropdown-item" href="#" data-role="lead">Tài khoản lãnh đạo đơn vị</a></li>
+            <li><a class="dropdown-item" href="#" data-role="dept">Tài khoản phòng 2</a></li>
+            <li><a class="dropdown-item" href="#" data-role="leadDept">Tài khoản lãnh đạo phòng 2</a></li>
+            <li><a class="dropdown-item" href="#" data-role="warehouse">Tài khoản kho</a></li>
+          </ul>
+        </div>
+
+        <div class="rounded-circle d-grid place-items-center text-white fw-semibold"
+             style="width:32px;height:32px;background:var(--emerald-600);display:grid;place-items:center">AD</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-xxl py-3">
+    <div class="row g-3">
+      <aside class="col-12 col-md-3 col-lg-2">
+        <nav class="sidebar card-soft p-2">
+          <button class="nav-btn" data-tab="dashboard">Tổng quan</button>
+          <button class="nav-btn" data-tab="receive">Nhập ấn phẩm</button>
+          <button class="nav-btn" data-tab="new">Lập đề xuất</button>
+          <!-- Tab Đề xuất của tôi -->
+          <button class="nav-btn" data-tab="myreq">Đề xuất của tôi</button>
+          <button class="nav-btn" data-tab="issue">Xuất kho & Bàn giao</button>
+          <button class="nav-btn" data-tab="handover">Phiếu bàn giao</button>
+          <button class="nav-btn" data-tab="instant">Báo cáo tức thời</button>
+          <button class="nav-btn" data-tab="forecast">Dự trù năm</button>
+          <button class="nav-btn" data-tab="admin">Quản trị</button>
+        </nav>
+      </aside>
+
+      <main class="col-12 col-md-9 col-lg-10">
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="d-none">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <h1 class="h5 m-0">Tổng quan – Thủ kho</h1>
+            <span class="pill">Phiên bản demo</span>
+          </div>
+
+          <!-- KPIs -->
+          <div class="row g-3 mb-3" id="kpi-wrap"></div>
+
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <div class="card-soft">
+                <div class="card-head">
+                  <div class="small text-muted">Tháng hiện tại</div>
+                  <div class="fw-semibold">Tồn/ Cấp/ Hỏng theo loại</div>
+                </div>
+                <div class="p-3" id="chart-wrap"></div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="card-soft">
+                <div class="card-head d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="small text-muted">3 đề xuất</div>
+                    <div class="fw-semibold">Đề xuất chờ xuất</div>
+                  </div>
+                  <button class="btn btn-link p-0">Xem tất cả</button>
+                </div>
+                <div class="p-3">
+                  <div class="table-responsive">
+                    <table class="table table-sm">
+                      <thead class="text-muted">
+                        <tr><th>Mã</th><th>Đơn vị</th><th>Loại</th><th>SL</th><th>Ưu tiên</th><th>Còn lại</th><th></th></tr>
+                      </thead>
+                      <tbody id="waiting-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="card-soft">
+                <div class="card-head"><div class="fw-semibold">Cảnh báo</div><div class="small text-muted">Tự động</div></div>
+                <div class="p-3">
+                  <ul class="list-unstyled small mb-0">
+                    <li class="mb-2">⚠️ Lô HP-2024-08 sắp hết dải seri.</li>
+                    <li class="mb-2">⚠️ Biên bản hủy HUY-001 chưa đính kèm bản scan.</li>
+                    <li>ℹ️ 12 đơn vị chưa nộp báo cáo mùng 10.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW REQUEST -->
+        <section id="tab-new" class="d-none">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <h1 class="h5 m-0">Lập đề xuất cấp ấn phẩm</h1>
+            <span class="pill">Đơn vị sử dụng</span>
+          </div>
+
+          <div class="card-soft mb-3">
+            <div class="p-3">
+              <div class="row g-3" id="stepper"></div>
+            </div>
+          </div>
+
+          <div id="step-1">
+            <div class="row g-3">
+              <div class="col-lg-4">
+                <div class="card-soft">
+                  <div class="card-head"><div class="fw-semibold">Thông tin ấn phẩm</div></div>
+                  <div class="p-3 small" id="form-1-left"></div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card-soft">
+                  <div class="card-head"><div class="fw-semibold">Thông tin người nhận</div></div>
+                  <div class="p-3 small" id="form-1-right"></div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card-soft">
+                  <div class="card-head"><div class="fw-semibold">Tóm tắt & Cảnh báo</div></div>
+                  <div class="p-3 small" id="form-1-summary"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="step-2" class="d-none">
+            <div class="row g-3">
+              <div class="col-lg-8">
+                <div class="card-soft">
+                  <div class="card-head">
+                    <div class="fw-semibold">Xem trước đề xuất</div>
+                    <div class="small text-muted">Kiểm tra thông tin trước khi gửi</div>
+                  </div>
+                  <div class="p-3 small" id="preview"></div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card-soft mb-3">
+                  <div class="p-3 d-flex gap-2">
+                    <button class="btn btn-outline-secondary flex-fill" id="btn-back-1">Quay lại</button>
+                    <button class="btn btn-emerald flex-fill" id="btn-next-3">Gửi duyệt</button>
+                  </div>
+                </div>
+                <div class="card-soft">
+                  <div class="card-head"><div class="fw-semibold">Lịch sử sử dụng (3 tháng)</div></div>
+                  <div class="p-3 small">
+                    <div class="d-flex justify-content-between"><span>Tháng 6</span><span>Nhận 420 / Sử dụng 380</span></div>
+                    <div class="d-flex justify-content-between"><span>Tháng 7</span><span>Nhận 430 / Sử dụng 390</span></div>
+                    <div class="d-flex justify-content-between"><span>Tháng 8</span><span>Nhận 410 / Sử dụng 400</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="step-3" class="d-none">
+            <div class="card-soft">
+              <div class="card-head">
+                <div class="fw-semibold">Đã gửi lãnh đạo đơn vị duyệt</div>
+                <div class="small text-muted">Mã đề xuất: <span id="submitted-code">DX-TEMP-001</span></div>
+              </div>
+              <div class="p-3 small d-flex gap-3">
+                <div style="color:var(--emerald-600)">✔</div>
+                <div>
+                  <div>Đề xuất đã được gửi. Bạn có thể theo dõi trạng thái tại menu <span class="fw-semibold">Đề xuất của tôi</span>.</div>
+                  <div class="muted mt-1">Thời gian phản hồi dự kiến: trong 02 ngày làm việc.</div>
+                </div>
+              </div>
+              <div class="p-3 pt-0"><button class="btn btn-outline-secondary" id="btn-create-new">Tạo đề xuất mới</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MY REQUESTS -->
+        <section id="tab-myreq" class="d-none">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <h1 class="h5 m-0">Đề xuất của tôi</h1>
+            <span class="pill">Theo dõi trạng thái</span>
+          </div>
+          <div class="card-soft">
+            <div class="card-head d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold">Danh sách đề xuất</div>
+                <div class="small text-muted" id="myreq-subtitle">Hard-code demo | Luồng trạng thái mô phỏng</div>
+              </div>
+            </div>
+            <div class="p-3">
+              <div class="table-responsive">
+                <table class="table table-sm" id="myreq-table">
+                  <thead class="text-muted" id="myreq-thead">
+                    <!-- sẽ render theo quyền -->
+                  </thead>
+                  <tbody id="myreq-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RECEIVE -->
+        <section id="tab-receive" class="d-none">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <h1 class="h5 m-0">Nhập ấn phẩm</h1>
+            <span class="pill">Nhập kho</span>
+          </div>
+
+          <div id="receive-alert"></div>
+
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <div class="card-soft">
+                <div class="card-head"><div class="fw-semibold">Thông tin nhập</div></div>
+                <div class="p-3 small" id="receive-form"></div>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="card-soft mb-3">
+                <div class="card-head"><div class="fw-semibold">Xem trước dải seri</div><div class="small text-muted">Tự động sinh theo loại ấn phẩm</div></div>
+                <div class="p-3 small" id="receive-summary"></div>
+              </div>
+              <div class="card-soft">
+                <div class="card-head d-flex justify-content-between align-items-center"><div class="fw-semibold">Danh sách bản ghi tạo</div><div class="small text-muted" id="receive-count">0 bản ghi</div></div>
+                <div class="p-3">
+                  <div class="table-responsive">
+                    <table class="table table-sm">
+                      <thead class="text-muted"><tr><th>#</th><th>Mã ấn phẩm</th><th>Loại</th></tr></thead>
+                      <tbody id="receive-table"></tbody>
+                    </table>
+                  </div>
+                  <div class="mt-2 d-flex justify-content-end"><button class="btn btn-emerald" id="rc-confirm" disabled>Xác nhận nhập kho</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-soft mt-3">
+            <div class="card-head"><div class="fw-semibold">Lịch sử nhập gần đây</div></div>
+            <div class="p-3 small">
+              <div class="table-responsive">
+                <table class="table table-sm">
+                  <thead class="text-muted"><tr><th>Thời gian</th><th>Loại</th><th>Số lượng</th><th>Từ seri</th><th>Đến seri</th></tr></thead>
+                  <tbody id="receive-history"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WAREHOUSE ISSUE -->
+        <section id="tab-issue" class="d-none">
+          <h1 class="h5 mb-3">Xuất kho & Bàn giao</h1>
+          <div class="card-soft">
+            <div class="card-head d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold">Danh sách chờ xuất</div>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link p-0" id="btn-handover-print"></button>
+                <button class="btn btn-link p-0"></button>
+              </div>
+            </div>
+            <div class="p-3">
+              <div class="table-responsive">
+                <table class="table table-sm">
+                  <thead class="text-muted">
+                    <tr><th>Mã đề xuất</th><th>Đơn vị</th><th>Loại</th><th>Dải seri từ</th><th>Dải seri đến</th><th>SL</th><th>Trạng thái</th><th></th></tr>
+                  </thead>
+                  <tbody id="issue-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HANDOVER -->
+        <section id="tab-handover" class="d-none">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <h1 class="h5 m-0">Phiếu bàn giao</h1>
+            <span class="pill">In A4</span>
+          </div>
+          <div class="card-soft">
+            <div class="p-4" id="handover-print"></div>
+          </div>
+        </section>
+
+        <!-- INSTANT REPORT -->
+        <section id="tab-instant" class="d-none">
+          <h1 class="h5 mb-3">Báo cáo tức thời</h1>
+          <div class="card-soft mb-3">
+            <div class="card-head"><div class="fw-semibold">Bộ lọc nhanh</div></div>
+            <div class="p-3 small">
+              <div class="row g-3">
+                <div class="col-sm-6 col-md-3"><label class="form-label">Cấp</label><select class="form-select"><option>Toàn quốc</option><option>Cục</option><option>Đơn vị</option></select></div>
+                <div class="col-sm-6 col-md-3"><label class="form-label">Loại ấn phẩm</label><select class="form-select"><option>Tất cả</option><option>Hộ chiếu</option><option>Giấy phép</option></select></div>
+                <div class="col-sm-6 col-md-3"><label class="form-label">Khoảng ngày</label><input type="date" class="form-control"></div>
+                <div class="col-sm-6 col-md-3 d-flex align-items-end"><button class="btn btn-emerald w-100">Cập nhật</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <div class="card-soft">
+                <div class="card-head"><div class="fw-semibold">Tồn theo đơn vị</div></div>
+                <div class="p-3 small" id="instant-inventory"></div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card-soft">
+                <div class="card-head"><div class="fw-semibold">Tỷ lệ báo cáo đúng hạn</div><div class="small text-muted">10 ngày hàng tháng</div></div>
+                <div class="p-3 small" id="instant-ontime"></div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card-soft">
+                <div class="card-head"><div class="fw-semibold">Đơn vị chưa nộp</div><div class="small text-muted">Danh sách rút gọn</div></div>
+                <div class="p-3 small">
+                  <ul class="list-unstyled mb-0" id="instant-late"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FORECAST -->
+        <section id="tab-forecast" class="d-none">
+          <h1 class="h5 mb-3">Dự trù năm</h1>
+          <div class="card-soft">
+            <div class="card-head"><div class="fw-semibold">Bảng dự trù theo loại ấn phẩm</div><div class="small text-muted">Gợi ý dựa lịch sử 12 tháng</div></div>
+            <div class="p-3">
+              <div class="table-responsive">
+                <table class="table table-sm" id="forecast-table">
+                  <thead class="text-muted">
+                    <tr><th>Loại</th><th>Gợi ý</th><th>Đề xuất</th><th>Chênh lệch</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="mt-3 d-flex justify-content-end"><button class="btn btn-emerald">Gửi lãnh đạo duyệt</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN -->
+        <section id="tab-admin" class="d-none">
+          <h1 class="h5 mb-3">Quản trị hệ thống</h1>
+          <div class="card-soft mb-3">
+            <div class="card-head"><div class="fw-semibold">Phân quyền theo vai trò</div><div class="small text-muted">Ví dụ hiển thị</div></div>
+            <div class="p-3 small">
+              <ul class="mb-0">
+                <li>Thủ kho Cục: Nhập/Xuất kho, Bàn giao, In biểu mẫu</li>
+                <li>Đơn vị sử dụng: Lập đề xuất, Báo cáo kiểm kê</li>
+                <li>Lãnh đạo đơn vị: Duyệt đề xuất</li>
+                <li>Phòng 2: Tổng hợp đề xuất cấp Cục, Báo cáo toàn quốc</li>
+                <li>Lãnh đạo Phòng 2: Phê duyệt cấp Cục</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-soft">
+            <div class="card-head d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold">SELF TESTS (Unit-like)</div>
+                <div class="small text-muted" id="self-tests-sub">Kết quả: 0/0 PASS</div>
+              </div>
+            </div>
+            <div class="p-3">
+              <div class="table-responsive">
+                <table class="table table-sm">
+                  <thead class="text-muted"><tr><th>ID</th><th>Mô tả</th><th>Kết quả</th><th>Ghi chú</th></tr></thead>
+                  <tbody id="self-tests-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Modal: Lập đề xuất (bản trong modal, giống tab Lập đề xuất) -->
+  <div class="modal fade" id="newModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Lập đề xuất cấp ấn phẩm</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <div class="card-soft mb-3">
+            <div class="p-3">
+              <div class="row g-3" id="m-stepper"></div>
+            </div>
+          </div>
+
+          <div id="m-step-1">
+            <div class="row g-3">
+              <div class="col-lg-4">
+                <div class="card-soft">
+                  <div class="card-head"><div class="fw-semibold">Thông tin ấn phẩm</div></div>
+                  <div class="p-3 small" id="m-form-1-left"></div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card-soft">
+                  <div class="card-head"><div class="fw-semibold">Thông tin người nhận</div></div>
+                  <div class="p-3 small" id="m-form-1-right"></div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card-soft">
+                  <div class="card-head"><div class="fw-semibold">Tóm tắt & Cảnh báo</div></div>
+                  <div class="p-3 small" id="m-form-1-summary"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="m-step-2" class="d-none">
+            <div class="row g-3">
+              <div class="col-lg-8">
+                <div class="card-soft">
+                  <div class="card-head">
+                    <div class="fw-semibold">Xem trước đề xuất</div>
+                    <div class="small text-muted">Kiểm tra thông tin trước khi gửi</div>
+                  </div>
+                  <div class="p-3 small" id="m-preview"></div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card-soft mb-3">
+                  <div class="p-3 d-flex gap-2">
+                    <button class="btn btn-outline-secondary flex-fill" id="m-btn-back-1">Quay lại</button>
+                    <button class="btn btn-emerald flex-fill" id="m-btn-next-3">Gửi duyệt</button>
+                  </div>
+                </div>
+                <div class="card-soft">
+                  <div class="card-head"><div class="fw-semibold">Lịch sử sử dụng (3 tháng)</div></div>
+                  <div class="p-3 small">
+                    <div class="d-flex justify-content-between"><span>Tháng 6</span><span>Nhận 420 / Sử dụng 380</span></div>
+                    <div class="d-flex justify-content-between"><span>Tháng 7</span><span>Nhận 430 / Sử dụng 390</span></div>
+                    <div class="d-flex justify-content-between"><span>Tháng 8</span><span>Nhận 410 / Sử dụng 400</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="m-step-3" class="d-none">
+            <div class="card-soft">
+              <div class="card-head">
+                <div class="fw-semibold">Đã gửi lãnh đạo đơn vị duyệt</div>
+                <div class="small text-muted">Mã đề xuất: <span id="m-submitted-code">DX-TEMP-001</span></div>
+              </div>
+              <div class="p-3 small d-flex gap-3">
+                <div style="color:var(--emerald-600)">✔</div>
+                <div>
+                  <div>Đề xuất đã được gửi. Bạn có thể theo dõi trạng thái tại menu <span class="fw-semibold">Đề xuất của tôi</span>.</div>
+                  <div class="muted mt-1">Thời gian phản hồi dự kiến: trong 02 ngày làm việc.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: In phiếu bàn giao (giống tab Phiếu bàn giao) -->
+  <div class="modal fade" id="handoverModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Phiếu bàn giao ấn phẩm trắng</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <div id="handover-modal-body" class="p-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-emerald" onclick="window.print()">🖨️ In phiếu</button>
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // --- Utilities ---
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+    const fmt = (n) => Number(n).toLocaleString('vi-VN');
+
+    function parseSerial(serial) {
+      const m = String(serial).match(/^(.*?)(\\d+)$/);
+      if (!m) return null;
+      return { prefix: m[1], num: parseInt(m[2], 10) };
+    }
+    function countFromRange(start, end) {
+      const a = parseSerial(start);
+      const b = parseSerial(end);
+      if (!a || !b || a.prefix !== b.prefix || b.num < a.num) return 0;
+      return b.num - a.num + 1;
+    }
+    function monthlyEnding(begin, received, used, damaged) {
+      return begin + received - used - damaged;
+    }
+    function validateRequest(form) {
+      const errors = {};
+      if (!form.loai) errors.loai = 'Bắt buộc';
+      if (!form.soluong || form.soluong <= 0) errors.soluong = '> 0';
+      if (!form.nguoinhan?.hoten) errors.hoten = 'Bắt buộc';
+      if (!form.nguoinhan?.sdt) errors.sdt = 'Bắt buộc';
+      if (!form.ngaynhan) errors.ngaynhan = 'Bắt buộc';
+      return errors;
+    }
+
+    // --- Self tests ---
+    function runSelfTests() {
+      const tests = [];
+      const add = (id, desc, fn) => {
+        try {
+          const ok = fn();
+          tests.push({ id, desc, ok, error: ok ? '' : 'Failed' });
+        } catch (e) {
+          tests.push({ id, desc, ok: false, error: String(e) });
+        }
+      };
+      add('TC1', 'Parse serial prefix & number', () => {
+        const r = parseSerial('HP-000123');
+        return r && r.prefix==='HP-' && r.num===123;
+      });
+      add('TC2', 'Count inclusive range same prefix', () => countFromRange('HP-000100','HP-000109')===10);
+      add('TC3', 'Reject cross-prefix range', () => countFromRange('HP-000100','GP-000150')===0);
+      add('TC4', 'Reject reversed range', () => countFromRange('HP-000200','HP-000100')===0);
+      add('TC5', 'Monthly ending formula', () => monthlyEnding(100,50,30,10)===110);
+      add('TC6', 'Monthly ending with zeroes', () => monthlyEnding(0,0,0,0)===0);
+      add('TC7', 'Validate request required fields', () => {
+        const e = validateRequest({ loai:'Hộ chiếu', soluong:10, nguoinhan:{hoten:'A', sdt:'1'}, ngaynhan:'2025-08-01' });
+        return Object.keys(e).length===0;
+      });
+      add('TC8', 'Validate request catches negatives', () => {
+        const e = validateRequest({ loai:'Hộ chiếu', soluong:-1, nguoinhan:{hoten:'A', sdt:'1'}, ngaynhan:'2025-08-01' });
+        return Boolean(e.soluong);
+      });
+      add('TC9', 'Large serial range (1..1000) = 1000', () => countFromRange('X-000001','X-001000')===1000);
+      add('TC10', 'Edge serial one item', () => countFromRange('X-000001','X-000001')===1);
+      add('TC11', 'Prefix mapping by type', () => TYPE_PREFIX['Hộ chiếu']==='HP-' && TYPE_PREFIX['Giấy phép']==='GP-');
+      add('TC12', 'Generate N serials correct count & prefix', () => {
+        const g = generateSerials('Hộ chiếu',5);
+        return g.arr.length===5 && parseSerial(g.arr[0]).prefix==='HP-';
+      });
+      return tests;
+    }
+
+    // --- Data ---
+    const kpiData = [
+      { label: 'Tồn kho Cục (tờ)', value: '128,450', delta: 3, tone:'emerald' },
+      { label: 'Đã xuất tháng này', value: '7,820', delta: 8, tone:'sky' },
+      { label: 'Chờ xuất', value: 12, delta: -11, tone:'amber' },
+      { label: 'Hỏng/Hủy tháng này', value: 35, delta: 2, tone:'rose' },
+    ];
+    const waiting = [
+      { id: 'DX-24091', donvi: 'CA Hà Nội', loai:'Hộ chiếu', soluong:1500, mucdo:'Cao', conlai:'1 ngày' },
+      { id: 'DX-24092', donvi: 'CA Đà Nẵng', loai:'Giấy phép', soluong:800, mucdo:'Trung bình', conlai:'3 ngày' },
+      { id: 'DX-24093', donvi: 'CA Nghệ An', loai:'Thẻ kiểm soát', soluong:400, mucdo:'Thấp', conlai:'5 ngày' },
+    ];
+    const chartRows = [
+      { name:'Hộ chiếu', ton:42500, cap:9800, hong:8 },
+      { name:'Giấy phép', ton:31000, cap:6200, hong:11 },
+      { name:'Thẻ kiểm soát', ton:27500, cap:5500, hong:6 },
+    ];
+    const issueRows = [
+      { id: 'DX-24091', donvi:'CA Hà Nội', loai:'Hộ chiếu', daitu:'HP-000100', daiden:'HP-001599', soluong:1500, trangthai:'Chờ xuất' },
+      { id: 'DX-24084', donvi:'CA TP.HCM', loai:'Giấy phép', daitu:'GP-010500', daiden:'GP-011299', soluong:800, trangthai:'Chờ xuất' },
+      { id: 'DX-24077', donvi:'CA Đà Nẵng', loai:'Thẻ kiểm soát', daitu:'TK-005100', daiden:'TK-005499', soluong:400, trangthai:'Đã xuất' },
+    ];
+    const instantData = [
+      { name: 'CA Hà Nội', ton: 4200, cucton: 1200 },
+      { name: 'TP.HCM', ton: 3800, cucton: 1000 },
+      { name: 'Đà Nẵng', ton: 1700, cucton: 500 },
+      { name: 'Nghệ An', ton: 900, cucton: 200 },
+    ];
+
+    // --- Receive mappings & helpers ---
+    const TYPE_PREFIX = { 'Hộ chiếu': 'HP-', 'Giấy phép': 'GP-', 'Thẻ kiểm soát': 'TK-' };
+    const nextSerialNum = { 'Hộ chiếu': 1600, 'Giấy phép': 11300, 'Thẻ kiểm soát': 5500 };
+
+    function serialString(type, num) {
+      const p = TYPE_PREFIX[type] || '';
+      return p + String(num).padStart(6,'0');
+    }
+    function generateSerials(type, qty) {
+      const startNum = nextSerialNum[type] || 1;
+      const list = Array.from({length: qty}, (_,i)=> serialString(type, startNum + i));
+      return { arr: list, start: serialString(type, startNum), end: serialString(type, startNum + Math.max(qty-1,0)) };
+    }
+    let receiveHistory = [];
+
+    // === MY REQUESTS (hard-code) ===
+    const STATUS = {
+      PENDING_UNIT: 'Chờ duyệt lãnh đạo đơn vị',
+      UNIT_APPROVED: 'Đã duyệt đơn vị',
+      DEPT_APPROVED: 'Đã duyệt Cục',
+      FULFILLING: 'Đang bàn giao',
+      FULFILLED: 'Hoàn tất',
+      REJECTED: 'Từ chối'
+    };
+    // Demo sẵn:
+    let myProposals = [
+      { code:'DX-24080', type:'Hộ chiếu', qty:800, receiver:'Nguyễn Văn B', createdAt:new Date('2025-08-15T09:00:00+07:00'), status:STATUS.DEPT_APPROVED },
+      { code:'DX-24079', type:'Giấy phép', qty:300, receiver:'Trần Thị C', createdAt:new Date('2025-08-14T10:00:00+07:00'), status:STATUS.UNIT_APPROVED },
+      { code:'DX-24078', type:'Thẻ kiểm soát', qty:200, receiver:'Phạm Văn D', createdAt:new Date('2025-08-13T14:20:00+07:00'), status:STATUS.PENDING_UNIT },
+    ];
+    let proposalSeq = 24100; // sinh mã mới: DX-24100, DX-24101, ...
+
+    function fmtDate(d){ return new Date(d).toLocaleString('vi-VN'); }
+    function statusBadge(s){
+      if (s===STATUS.PENDING_UNIT) return `<span class="pill pill-slate">${s}</span>`;
+      if (s===STATUS.UNIT_APPROVED) return `<span class="pill">${s}</span>`;
+      if (s===STATUS.DEPT_APPROVED) return `<span class="pill pill-amber">${s}</span>`;
+      if (s===STATUS.FULFILLING) return `<span class="pill pill-amber">${s}</span>`;
+      if (s===STATUS.FULFILLED) return `<span class="pill">${s}</span>`;
+      if (s===STATUS.REJECTED) return `<span class="pill pill-rose">${s}</span>`;
+      return s;
+    }
+
+    // --- ROLE CONFIG ---
+    const ROLES = {
+      unit:       { label: 'Tài khoản đơn vị',             tabs: ['dashboard','new','myreq'],              myreqMode: 'readonly' },
+      lead:       { label: 'Tài khoản lãnh đạo đơn vị',    tabs: ['dashboard','myreq','instant'],          myreqMode: 'approveUnit' },
+      dept:       { label: 'Tài khoản phòng 2',            tabs: ['dashboard','myreq','instant'],          myreqMode: 'approveDeptCreate' },
+      leadDept:   { label: 'Tài khoản lãnh đạo phòng 2',   tabs: ['dashboard','myreq','instant'],          myreqMode: 'approveDept' },
+      warehouse:  { label: 'Tài khoản kho',                tabs: ['dashboard','receive','issue'],          myreqMode: 'simulate' }
+    };
+    let currentRole = 'warehouse';
+
+    // --- My Request render (phụ thuộc quyền) ---
+    function renderMyReq(){
+      const mode = ROLES[currentRole].myreqMode;
+      const thead = $('#myreq-thead');
+      const tbody = $('#myreq-body');
+
+      // Header theo mode
+      if (mode === 'readonly') {
+        thead.innerHTML = `<tr>
+          <th>Mã</th><th>Loại</th><th>SL</th><th>Người nhận</th><th>Ngày tạo</th><th>Trạng thái</th>
+        </tr>`;
+        $('#myreq-subtitle').textContent = '';
+      } else if (mode === 'approveUnit' || mode === 'approveDept' || mode === 'approveDeptCreate') {
+        thead.innerHTML = `<tr>
+          <th>Mã</th><th>Loại</th><th>SL</th><th>Người nhận</th><th>Ngày tạo</th><th>Trạng thái</th><th class="text-end">Duyệt</th>
+        </tr>`;
+        $('#myreq-subtitle').textContent =
+          mode==='approveUnit'
+            ? ''
+            : (mode==='approveDeptCreate'
+                ? ''
+                : '');
+      } else {
+        thead.innerHTML = `<tr>
+          <th>Mã</th><th>Loại</th><th>SL</th><th>Người nhận</th><th>Ngày tạo</th><th>Trạng thái</th><th class="text-end">Mô phỏng</th>
+        </tr>`;
+        $('#myreq-subtitle').textContent = 'Hard-code demo | Luồng trạng thái mô phỏng';
+      }
+
+      // Rows
+      const rows = [...myProposals].sort((a,b)=> b.createdAt - a.createdAt);
+      tbody.innerHTML = rows.map(p=>{
+        const base = `
+          <td class="fw-semibold">${p.code}</td>
+          <td>${p.type}</td>
+          <td>${fmt(p.qty)}</td>
+          <td>${p.receiver}</td>
+          <td>${fmtDate(p.createdAt)}</td>
+          <td>${statusBadge(p.status)}</td>
+        `;
+
+        if (mode === 'readonly') {
+          return `<tr>${base}</tr>`;
+        }
+
+        if (mode === 'approveUnit') {
+          const can = p.status === STATUS.PENDING_UNIT;
+          const actions = can
+            ? `<button class="btn btn-sm btn-emerald" data-act="approve-unit" data-code="${p.code}">Duyệt</button>`
+            : `<span class="text-muted">—</span>`;
+          return `<tr>${base}<td class="text-end">${actions}</td></tr>`;
+        }
+
+        if (mode === 'approveDept' || mode === 'approveDeptCreate') {
+          const canApprove = p.status === STATUS.UNIT_APPROVED;
+          const canCreateAfter = (mode === 'approveDeptCreate') && (p.status === STATUS.DEPT_APPROVED);
+          const actions = canApprove
+            ? `<button class="btn btn-sm btn-emerald" data-act="approve-dept" data-code="${p.code}">Duyệt</button>`
+            : (canCreateAfter
+                ? `<button class="btn btn-sm btn-outline-secondary" data-act="open-new-modal" data-code="${p.code}">Lập đề xuất</button>`
+                : `<span class="text-muted">—</span>`);
+          return `<tr>${base}<td class="text-end">${actions}</td></tr>`;
+        }
+
+        // simulate (warehouse) — (tab này không còn hiển thị với kho, giữ logic để không phá cấu trúc)
+        const simActions = [
+          (p.status===STATUS.PENDING_UNIT) ? `<button class="btn btn-link p-0 me-2 small" data-act="unit-approve" data-code="${p.code}">Duyệt đơn vị</button>
+                                              <button class="btn btn-link p-0 small text-danger" data-act="reject" data-code="${p.code}">Từ chối</button>` : '',
+          (p.status===STATUS.UNIT_APPROVED) ? `<button class="btn btn-link p-0 me-2 small" data-act="dept-approve" data-code="${p.code}">Duyệt Cục</button>
+                                               <button class="btn btn-link p-0 small text-danger" data-act="reject" data-code="${p.code}">Từ chối</button>` : '',
+          (p.status===STATUS.DEPT_APPROVED) ? `<button class="btn btn-link p-0 small" data-act="fulfilling" data-code="${p.code}">Đánh dấu “Đang bàn giao”</button>` : '',
+          (p.status===STATUS.FULFILLING) ? `<button class="btn btn-link p-0 small" data-act="fulfilled" data-code="${p.code}">Hoàn tất</button>` : ''
+        ].join(' ');
+        return `<tr>${base}<td class="text-end">${simActions}</td></tr>`;
+      }).join('');
+
+      // Ủy quyền click cho các nút
+      tbody.onclick = (e)=>{
+        const btn = e.target.closest('button[data-act]');
+        if(!btn) return;
+        const code = btn.dataset.code;
+        const act = btn.dataset.act;
+        const p = myProposals.find(x=>x.code===code);
+        if(!p) return;
+
+        if (act==='unit-approve' && p.status===STATUS.PENDING_UNIT) p.status = STATUS.UNIT_APPROVED;
+        if (act==='dept-approve' && p.status===STATUS.UNIT_APPROVED) p.status = STATUS.DEPT_APPROVED;
+        if (act==='fulfilling' && p.status===STATUS.DEPT_APPROVED) p.status = STATUS.FULFILLING;
+        if (act==='fulfilled' && p.status===STATUS.FULFILLING) p.status = STATUS.FULFILLED;
+        if (act==='reject') p.status = STATUS.REJECTED;
+
+        if (act==='approve-unit' && p.status===STATUS.PENDING_UNIT) p.status = STATUS.UNIT_APPROVED;
+        if (act==='approve-dept' && p.status===STATUS.UNIT_APPROVED) p.status = STATUS.DEPT_APPROVED;
+
+        if (act==='open-new-modal') {
+          openNewRequestModal();
+        }
+
+        renderMyReq();
+      };
+    }
+
+    function addProposalFromForm(){
+      const code = 'DX-' + (proposalSeq++);
+      const item = {
+        code,
+        type: formState.loai,
+        qty: formState.soluong,
+        receiver: formState.nguoinhan.hoten,
+        createdAt: new Date(),
+        status: STATUS.PENDING_UNIT
+      };
+      myProposals.push(item);
+      if (!$('#tab-myreq').classList.contains('d-none')) renderMyReq();
+      return code;
+    }
+
+    function addProposalFromModalForm(){
+      const code = 'DX-' + (proposalSeq++);
+      const item = {
+        code,
+        type: mFormState.loai,
+        qty: mFormState.soluong,
+        receiver: mFormState.nguoinhan.hoten,
+        createdAt: new Date(),
+        status: STATUS.PENDING_UNIT
+      };
+      myProposals.push(item);
+      if (!$('#tab-myreq').classList.contains('d-none')) renderMyReq();
+      return code;
+    }
+
+    // --- Tab logic ---
+    function setActiveTab(key) {
+      // buttons
+      $$('.sidebar .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab===key));
+      // sections
+      ['dashboard','new','myreq','receive','issue','handover','instant','forecast','admin'].forEach(k => {
+        const el = $('#tab-'+k);
+        if (el) el.classList.toggle('d-none', k!==key);
+      });
+      // lazy renders
+      if (key==='dashboard') renderDashboard();
+      if (key==='new') renderNewRequest();
+      if (key==='myreq') renderMyReq();
+      if (key==='receive') renderReceive();
+      if (key==='issue') renderIssue();
+      if (key==='handover') renderHandover();
+      if (key==='instant') renderInstant();
+      if (key==='forecast') renderForecast();
+      if (key==='admin') renderAdmin();
+    }
+
+    // --- Dashboard render ---
+    function renderDashboard() {
+      // KPIs
+      const wrap = $('#kpi-wrap');
+      if (!wrap.dataset.rendered) {
+        wrap.innerHTML = kpiData.map((x,i)=>{
+          const toneClass = x.tone==='emerald'? 'dot dot-emerald' : x.tone==='sky'? 'dot dot-sky' : x.tone==='amber'? 'dot dot-amber' : 'dot dot-rose';
+          const deltaClass = x.delta>=0? 'text-success' : 'text-danger';
+          const target = Number(String(x.value).replace(/[^\d]/g,'') || 0);
+          return `
+            <div class="col-sm-6 col-lg-3 animate" style="animation-name:fadeUp; animation-delay:${i*0.05}s">
+              <div class="kpi">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="${toneClass}">●</div>
+                  <div class="small fw-semibold ${deltaClass}">${x.delta>=0?'+':''}${x.delta}%</div>
+                </div>
+                <div class="fs-4 fw-bold mt-2 kpi-num" data-target="${target}">0</div>
+                <div class="small text-muted">${x.label}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        // Đếm số mượt cho KPI
+        $$('.kpi-num', wrap).forEach(el=>{
+          const tgt = +el.dataset.target || 0;
+          const dur = 900;
+          const start = performance.now();
+          function tick(t){
+            const p = Math.min(1, (t-start)/dur);
+            const val = Math.floor(tgt * p);
+            el.textContent = val.toLocaleString('vi-VN');
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+        wrap.dataset.rendered = '1';
+      }
+
+      // Chart
+      const chartWrap = $('#chart-wrap');
+      if (!chartWrap.dataset.rendered) {
+        const maxTon = Math.max(...chartRows.map(c => c.ton));
+        chartWrap.innerHTML = chartRows.map((r,idx)=>{
+          const w = (r.ton/maxTon*100).toFixed(2)+'%';
+          return `
+            <div class="mb-3 animate" style="animation-name:fadeUp; animation-delay:${idx*0.05+0.05}s">
+              <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">${r.name}</span><span class="text-muted">${fmt(r.ton)}</span></div>
+              <div class="bg-body-secondary rounded-pill overflow-hidden" style="height:12px">
+                <div class="bg-success bar" style="width:0" data-w="${w}"></div>
+              </div>
+              <div class="mt-1 d-flex gap-2 small">
+                <span class="pill">Đã cấp: ${fmt(r.cap)}</span>
+                <span class="pill pill-rose">Hỏng: ${fmt(r.hong)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        requestAnimationFrame(()=>{ $$('#chart-wrap .bar').forEach(b=>{ b.style.width = b.dataset.w; }); });
+        chartWrap.dataset.rendered = '1';
+      }
+
+      // Waiting table
+      const tbody = $('#waiting-body');
+      if (!tbody.dataset.rendered) {
+        tbody.innerHTML = waiting.map((r,i)=> `
+          <tr class="animate" style="animation-name:fadeUp; animation-delay:${i*0.04+0.1}s">
+            <td class="fw-semibold">${r.id}</td>
+            <td>${r.donvi}</td>
+            <td>${r.loai}</td>
+            <td>${fmt(r.soluong)}</td>
+            <td>${r.mucdo==='Cao'
+                  ? '<span class="pill pill-rose">Cao</span>'
+                  : (r.mucdo==='Trung bình'
+                      ? '<span class="pill pill-amber">Trung bình</span>'
+                      : '<span class="pill pill-slate">Thấp</span>')}</td>
+            <td>${r.conlai}</td>
+            <td class="text-end"><button class="btn btn-link p-0">Xử lý →</button></td>
+          </tr>
+        `).join('');
+        tbody.dataset.rendered = '1';
+      }
+    }
+
+    // --- New Request render ---
+    const formState = {
+      loai: 'Hộ chiếu',
+      soluong: 500,
+      mucdich: 'Cấp hộ chiếu phổ thông',
+      ghichu: '',
+      nguoinhan: { hoten: 'Nguyễn Văn A', sdt: '0901234567', diachi: '55 Trần Phú, Hà Đông' },
+      ngaynhan: new Date().toISOString().slice(0,10),
+      step: 1,
+    };
+
+    function renderStepper() {
+      const s = formState.step;
+      $('#stepper').innerHTML = [
+        {step:1,label:'Điền thông tin'},
+        {step:2,label:'Xem trước'},
+        {step:3,label:'Gửi lãnh đạo duyệt'},
+      ].map(x=> `
+        <div class="col-sm-4">
+          <div class="d-flex align-items-center gap-2">
+            <div class="step-dot ${x.step<s?'done':''} ${x.step===s?'active':''}">${x.step<s?'✓':x.step}</div>
+            <div class="small ${x.step===s?'text-success fw-semibold':'text-muted'}">${x.label}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function updateStepVisibility() {
+      $('#step-1').classList.toggle('d-none', formState.step!==1);
+      $('#step-2').classList.toggle('d-none', formState.step!==2);
+      $('#step-3').classList.toggle('d-none', formState.step!==3);
+    }
+    function bindStep1Handlers() {
+      // left fields
+      $('#inp-loai').addEventListener('change', e=>{
+        formState.loai = e.target.value;
+        renderStep1Summary();
+      });
+      $('#inp-soluong').addEventListener('input', e=>{
+        formState.soluong = parseInt(e.target.value||'0');
+        renderStep1Summary();
+        showErrors();
+      });
+      $('#inp-mucdich').addEventListener('input', e=>{
+        formState.mucdich = e.target.value;
+      });
+      $('#inp-ngaynhan').addEventListener('change', e=>{
+        formState.ngaynhan = e.target.value;
+        showErrors();
+        renderStep1Summary();
+      });
+      // right fields
+      $('#inp-hoten').addEventListener('input', e=>{
+        formState.nguoinhan.hoten = e.target.value;
+        showErrors();
+      });
+      $('#inp-sdt').addEventListener('input', e=>{
+        formState.nguoinhan.sdt = e.target.value;
+        showErrors();
+      });
+      $('#inp-diachi').addEventListener('input', e=>{
+        formState.nguoinhan.diachi = e.target.value;
+      });
+      $('#inp-ghichu').addEventListener('input', e=>{
+        formState.ghichu = e.target.value;
+      });
+
+      $('#btn-next-2').addEventListener('click', ()=>{
+        const errs = validateRequest(formState);
+        if (Object.keys(errs).length===0) {
+          formState.step = 2;
+          renderStepper();
+          updateStepVisibility();
+          renderPreview();
+        }
+        showErrors();
+      });
+    }
+    function showErrors() {
+      const errs = validateRequest(formState);
+      $('#err-soluong').classList.toggle('d-none', !errs.soluong);
+      $('#err-ngay').classList.toggle('d-none', !errs.ngaynhan);
+      $('#err-hoten').classList.toggle('d-none', !errs.hoten);
+      $('#err-sdt').classList.toggle('d-none', !errs.sdt);
+    }
+    function renderStep1() {
+      // Left
+      $('#form-1-left').innerHTML = `
+        <label class="form-label">Loại ấn phẩm</label>
+        <select id="inp-loai" class="form-select mb-2">
+          <option ${formState.loai==='Hộ chiếu'?'selected':''}>Hộ chiếu</option>
+          <option ${formState.loai==='Giấy phép'?'selected':''}>Giấy phép</option>
+          <option ${formState.loai==='Thẻ kiểm soát'?'selected':''}>Thẻ kiểm soát</option>
+        </select>
+
+        <label class="form-label">Số lượng</label>
+        <input id="inp-soluong" type="number" class="form-control" value="${formState.soluong}" />
+        <div id="err-soluong" class="text-danger small mt-1 d-none">Số lượng phải &gt; 0</div>
+
+        <label class="form-label mt-2">Mục đích</label>
+        <input id="inp-mucdich" class="form-control" value="${formState.mucdich}" />
+
+        <label class="form-label mt-2">Ngày dự kiến nhận</label>
+        <input id="inp-ngaynhan" type="date" class="form-control" value="${formState.ngaynhan}" />
+        <div id="err-ngay" class="text-danger small mt-1 d-none">Vui lòng chọn ngày</div>
+      `;
+      // Right
+      $('#form-1-right').innerHTML = `
+        <label class="form-label">Họ tên</label>
+        <input id="inp-hoten" class="form-control" value="${formState.nguoinhan.hoten}" />
+        <div id="err-hoten" class="text-danger small mt-1 d-none">Bắt buộc</div>
+
+        <label class="form-label mt-2">Số điện thoại</label>
+        <input id="inp-sdt" class="form-control" value="${formState.nguoinhan.sdt}" />
+        <div id="err-sdt" class="text-danger small mt-1 d-none">Bắt buộc</div>
+
+        <label class="form-label mt-2">Địa chỉ</label>
+        <input id="inp-diachi" class="form-control" value="${formState.nguoinhan.diachi}" />
+
+        <label class="form-label mt-2">Ghi chú</label>
+        <textarea id="inp-ghichu" class="form-control" rows="3">${formState.ghichu}</textarea>
+      `;
+      // Summary
+      renderStep1Summary();
+      // Bind
+      bindStep1Handlers();
+      showErrors();
+    }
+    function renderStep1Summary() {
+      const canhbao = formState.soluong>3000 ? 'Số lượng đề xuất lớn hơn mức trung bình 3 tháng.' : '';
+      $('#form-1-summary').innerHTML = `
+        <div class="d-flex justify-content-between"><span>Loại</span><span class="fw-semibold">${formState.loai}</span></div>
+        <div class="d-flex justify-content-between"><span>Số lượng</span><span class="fw-semibold">${fmt(formState.soluong)}</span></div>
+        <div class="d-flex justify-content-between"><span>Ngày nhận</span><span class="fw-semibold">${formState.ngaynhan}</span></div>
+        ${canhbao?`<div class="alert alert-warning py-2 mt-2 mb-2">⚠️ ${canhbao}</div>`:''}
+        <button id="btn-next-2" class="btn btn-emerald w-100 mt-2">Tiếp tục</button>
+      `;
+    }
+    function renderPreview() {
+      $('#preview').innerHTML = `
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="text-muted">Loại ấn phẩm</div>
+            <div class="fw-semibold">${formState.loai}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted">Số lượng</div>
+            <div class="fw-semibold">${fmt(formState.soluong)}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted">Mục đích</div>
+            <div class="fw-semibold">${formState.mucdich}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted">Ngày nhận</div>
+            <div class="fw-semibold">${formState.ngaynhan}</div>
+          </div>
+          <div class="col-12">
+            <div class="text-muted">Ghi chú</div>
+            <div class="fw-semibold">${formState.ghichu || '—'}</div>
+          </div>
+        </div>
+        <hr/>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="text-muted">Người nhận</div>
+            <div class="fw-semibold">${formState.nguoinhan.hoten}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted">SĐT</div>
+            <div class="fw-semibold">${formState.nguoinhan.sdt}</div>
+          </div>
+          <div class="col-12">
+            <div class="text-muted">Địa chỉ</div>
+            <div class="fw-semibold">${formState.nguoinhan.diachi}</div>
+          </div>
+        </div>
+      `;
+      $('#btn-back-1').onclick = ()=>{
+        formState.step=1;
+        renderStepper();
+        updateStepVisibility();
+      };
+      // Gửi duyệt -> sinh bản ghi demo + hiển thị mã
+      $('#btn-next-3').onclick = ()=>{
+        const code = addProposalFromForm();
+        formState.step=3;
+        renderStepper();
+        updateStepVisibility();
+        const el = $('#submitted-code');
+        if(el) el.textContent = code;
+      };
+      $('#btn-create-new').onclick = ()=>{
+        formState.step=1;
+        renderStepper();
+        updateStepVisibility();
+      };
+    }
+    function renderNewRequest() {
+      renderStepper();
+      updateStepVisibility();
+      if (formState.step===1) renderStep1();
+      if (formState.step===2) renderPreview();
+    }
+
+    // --- New Request (MODAL) render ---
+    const mFormState = {
+      loai: 'Hộ chiếu',
+      soluong: 500,
+      mucdich: 'Cấp hộ chiếu phổ thông',
+      ghichu: '',
+      nguoinhan: { hoten: 'Nguyễn Văn A', sdt: '0901234567', diachi: '55 Trần Phú, Hà Đông' },
+      ngaynhan: new Date().toISOString().slice(0,10),
+      step: 1,
+    };
+
+    function renderMStepper() {
+      const s = mFormState.step;
+      $('#m-stepper').innerHTML = [
+        {step:1,label:'Điền thông tin'},
+        {step:2,label:'Xem trước'},
+        {step:3,label:'Gửi lãnh đạo duyệt'},
+      ].map(x=> `
+        <div class="col-sm-4">
+          <div class="d-flex align-items-center gap-2">
+            <div class="step-dot ${x.step<s?'done':''} ${x.step===s?'active':''}">${x.step<s?'✓':x.step}</div>
+            <div class="small ${x.step===s?'text-success fw-semibold':'text-muted'}">${x.label}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function updateMStepVisibility() {
+      $('#m-step-1').classList.toggle('d-none', mFormState.step!==1);
+      $('#m-step-2').classList.toggle('d-none', mFormState.step!==2);
+      $('#m-step-3').classList.toggle('d-none', mFormState.step!==3);
+    }
+    function bindMStep1Handlers() {
+      // left fields
+      $('#m-inp-loai').addEventListener('change', e=>{
+        mFormState.loai = e.target.value;
+        renderMStep1Summary();
+      });
+      $('#m-inp-soluong').addEventListener('input', e=>{
+        mFormState.soluong = parseInt(e.target.value||'0');
+        renderMStep1Summary();
+        showMErrors();
+      });
+      $('#m-inp-mucdich').addEventListener('input', e=>{
+        mFormState.mucdich = e.target.value;
+      });
+      $('#m-inp-ngaynhan').addEventListener('change', e=>{
+        mFormState.ngaynhan = e.target.value;
+        showMErrors();
+        renderMStep1Summary();
+      });
+      // right fields
+      $('#m-inp-hoten').addEventListener('input', e=>{
+        mFormState.nguoinhan.hoten = e.target.value;
+        showMErrors();
+      });
+      $('#m-inp-sdt').addEventListener('input', e=>{
+        mFormState.nguoinhan.sdt = e.target.value;
+        showMErrors();
+      });
+      $('#m-inp-diachi').addEventListener('input', e=>{
+        mFormState.nguoinhan.diachi = e.target.value;
+      });
+      $('#m-inp-ghichu').addEventListener('input', e=>{
+        mFormState.ghichu = e.target.value;
+      });
+
+      $('#m-btn-next-2').addEventListener('click', ()=>{
+        const errs = validateRequest(mFormState);
+        if (Object.keys(errs).length===0) {
+          mFormState.step = 2;
+          renderMStepper();
+          updateMStepVisibility();
+          renderMPreview();
+        }
+        showMErrors();
+      });
+    }
+    function showMErrors() {
+      const errs = validateRequest(mFormState);
+      $('#m-err-soluong').classList.toggle('d-none', !errs.soluong);
+      $('#m-err-ngay').classList.toggle('d-none', !errs.ngaynhan);
+      $('#m-err-hoten').classList.toggle('d-none', !errs.hoten);
+      $('#m-err-sdt').classList.toggle('d-none', !errs.sdt);
+    }
+    function renderMStep1() {
+      // Left
+      $('#m-form-1-left').innerHTML = `
+        <label class="form-label">Loại ấn phẩm</label>
+        <select id="m-inp-loai" class="form-select mb-2">
+          <option ${mFormState.loai==='Hộ chiếu'?'selected':''}>Hộ chiếu</option>
+          <option ${mFormState.loai==='Giấy phép'?'selected':''}>Giấy phép</option>
+          <option ${mFormState.loai==='Thẻ kiểm soát'?'selected':''}>Thẻ kiểm soát</option>
+        </select>
+
+        <label class="form-label">Số lượng</label>
+        <input id="m-inp-soluong" type="number" class="form-control" value="${mFormState.soluong}" />
+        <div id="m-err-soluong" class="text-danger small mt-1 d-none">Số lượng phải &gt; 0</div>
+
+        <label class="form-label mt-2">Mục đích</label>
+        <input id="m-inp-mucdich" class="form-control" value="${mFormState.mucdich}" />
+
+        <label class="form-label mt-2">Ngày dự kiến nhận</label>
+        <input id="m-inp-ngaynhan" type="date" class="form-control" value="${mFormState.ngaynhan}" />
+        <div id="m-err-ngay" class="text-danger small mt-1 d-none">Vui lòng chọn ngày</div>
+      `;
+      // Right
+      $('#m-form-1-right').innerHTML = `
+        <label class="form-label">Họ tên</label>
+        <input id="m-inp-hoten" class="form-control" value="${mFormState.nguoinhan.hoten}" />
+        <div id="m-err-hoten" class="text-danger small mt-1 d-none">Bắt buộc</div>
+
+        <label class="form-label mt-2">Số điện thoại</label>
+        <input id="m-inp-sdt" class="form-control" value="${mFormState.nguoinhan.sdt}" />
+        <div id="m-err-sdt" class="text-danger small mt-1 d-none">Bắt buộc</div>
+
+        <label class="form-label mt-2">Địa chỉ</label>
+        <input id="m-inp-diachi" class="form-control" value="${mFormState.nguoinhan.diachi}" />
+
+        <label class="form-label mt-2">Ghi chú</label>
+        <textarea id="m-inp-ghichu" class="form-control" rows="3">${mFormState.ghichu}</textarea>
+      `;
+      // Summary
+      renderMStep1Summary();
+      // Bind
+      bindMStep1Handlers();
+      showMErrors();
+    }
+    function renderMStep1Summary() {
+      const canhbao = mFormState.soluong>3000 ? 'Số lượng đề xuất lớn hơn mức trung bình 3 tháng.' : '';
+      $('#m-form-1-summary').innerHTML = `
+        <div class="d-flex justify-content-between"><span>Loại</span><span class="fw-semibold">${mFormState.loai}</span></div>
+        <div class="d-flex justify-content-between"><span>Số lượng</span><span class="fw-semibold">${fmt(mFormState.soluong)}</span></div>
+        <div class="d-flex justify-content-between"><span>Ngày nhận</span><span class="fw-semibold">${mFormState.ngaynhan}</span></div>
+        ${canhbao?`<div class="alert alert-warning py-2 mt-2 mb-2">⚠️ ${canhbao}</div>`:''}
+        <button id="m-btn-next-2" class="btn btn-emerald w-100 mt-2">Tiếp tục</button>
+      `;
+    }
+    function renderMPreview() {
+      $('#m-preview').innerHTML = `
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="text-muted">Loại ấn phẩm</div>
+            <div class="fw-semibold">${mFormState.loai}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted">Số lượng</div>
+            <div class="fw-semibold">${fmt(mFormState.soluong)}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted">Mục đích</div>
+            <div class="fw-semibold">${mFormState.mucdich}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted">Ngày nhận</div>
+            <div class="fw-semibold">${mFormState.ngaynhan}</div>
+          </div>
+          <div class="col-12">
+            <div class="text-muted">Ghi chú</div>
+            <div class="fw-semibold">${mFormState.ghichu || '—'}</div>
+          </div>
+        </div>
+        <hr/>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="text-muted">Người nhận</div>
+            <div class="fw-semibold">${mFormState.nguoinhan.hoten}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-muted">SĐT</div>
+            <div class="fw-semibold">${mFormState.nguoinhan.sdt}</div>
+          </div>
+          <div class="col-12">
+            <div class="text-muted">Địa chỉ</div>
+            <div class="fw-semibold">${mFormState.nguoinhan.diachi}</div>
+          </div>
+        </div>
+      `;
+      $('#m-btn-back-1').onclick = ()=>{
+        mFormState.step=1;
+        renderMStepper();
+        updateMStepVisibility();
+      };
+      $('#m-btn-next-3').onclick = ()=>{
+        const code = addProposalFromModalForm();
+        mFormState.step=3;
+        renderMStepper();
+        updateMStepVisibility();
+        const el = $('#m-submitted-code');
+        if(el) el.textContent = code;
+      };
+      $('#m-btn-create-new').onclick = ()=>{
+        mFormState.step=1;
+        renderMStepper();
+        updateMStepVisibility();
+      };
+    }
+    function renderModalNewRequest() {
+      renderMStepper();
+      updateMStepVisibility();
+      if (mFormState.step===1) renderMStep1();
+      if (mFormState.step===2) renderMPreview();
+    }
+    function openNewRequestModal(){
+      // reset mặc định trước khi mở
+      Object.assign(mFormState, {
+        loai: 'Hộ chiếu',
+        soluong: 500,
+        mucdich: 'Cấp hộ chiếu phổ thông',
+        ghichu: '',
+        nguoinhan: { hoten: 'Nguyễn Văn A', sdt: '0901234567', diachi: '55 Trần Phú, Hà Đông' },
+        ngaynhan: new Date().toISOString().slice(0,10),
+        step: 1
+      });
+      renderModalNewRequest();
+      const modal = bootstrap.Modal.getOrCreateInstance($('#newModal'));
+      modal.show();
+    }
+
+    // --- Receive render ---
+    const receiveState = { type: 'Hộ chiếu', qty: 100, generated: [] };
+
+    function renderReceiveOnce() {
+      const form = $('#receive-form');
+      if (form.dataset.initialized) return;
+      form.innerHTML = `
+        <label class="form-label">Loại ấn phẩm</label>
+        <select id="rc-type" class="form-select mb-2">
+          <option>Hộ chiếu</option><option>Giấy phép</option><option>Thẻ kiểm soát</option>
+        </select>
+
+        <label class="form-label">Số lượng nhập</label>
+        <input id="rc-qty" type="number" class="form-control" value="${receiveState.qty}" />
+        <div id="rc-err" class="text-danger small mt-1 d-none">Số lượng phải &gt; 0 và ≤ 5000</div>
+
+        <button id="rc-generate" class="btn btn-emerald w-100 mt-2">Tạo bản ghi</button>
+      `;
+      form.dataset.initialized = '1';
+      bindReceiveHandlers();
+      updateReceiveSummary();
+    }
+    function updateReceiveSummary() {
+      const type = receiveState.type;
+      const qty = receiveState.qty>0?receiveState.qty:0;
+      const gen = generateSerials(type, Math.max(qty,1));
+      $('#receive-summary').innerHTML = `
+        <div class="row g-3">
+          <div class="col-sm-3"><div class="text-muted">Tiền tố</div><div class="fw-semibold">${TYPE_PREFIX[type]||'—'}</div></div>
+          <div class="col-sm-3"><div class="text-muted">Từ seri</div><div class="fw-semibold">${gen.start}</div></div>
+          <div class="col-sm-3"><div class="text-muted">Đến seri</div><div class="fw-semibold">${gen.end}</div></div>
+          <div class="col-sm-3"><div class="text-muted">Tổng số</div><div class="fw-semibold">${fmt(qty)}</div></div>
+        </div>
+      `;
+    }
+    function bindReceiveHandlers() {
+      $('#rc-type').addEventListener('change', e=>{
+        receiveState.type = e.target.value;
+        updateReceiveSummary();
+      });
+      $('#rc-qty').addEventListener('input', e=>{
+        receiveState.qty = parseInt(e.target.value||'0');
+        const bad = !(receiveState.qty>0 && receiveState.qty<=5000);
+        $('#rc-err').classList.toggle('d-none', !bad);
+        updateReceiveSummary();
+      });
+      $('#rc-generate').addEventListener('click', ()=>{
+        if (!(receiveState.qty>0 && receiveState.qty<=5000)) {
+          $('#rc-err').classList.remove('d-none');
+          return;
+        }
+        const g = generateSerials(receiveState.type, receiveState.qty);
+        receiveState.generated = g.arr;
+        fillReceiveTable(g);
+        $('#rc-confirm').disabled = false;
+      });
+      $('#rc-confirm').addEventListener('click', ()=>{
+        if (!receiveState.generated.length) return;
+        const qty = receiveState.generated.length;
+        const type = receiveState.type;
+        const start = receiveState.generated[0];
+        const end = receiveState.generated[receiveState.generated.length-1];
+        nextSerialNum[type] += qty; // advance counter
+        receiveHistory.unshift({ time: new Date(), type, qty, start, end });
+        $('#receive-alert').innerHTML = `<div class="alert alert-success">Đã nhập <strong>${fmt(qty)}</strong> ${type}. Dải seri <span class="code">${start}</span> → <span class="code">${end}</span>.</div>`;
+        receiveState.generated = [];
+        $('#rc-confirm').disabled = true;
+        updateReceiveSummary();
+        renderReceiveHistory();
+        fillReceiveTable({arr:[]});
+      });
+    }
+    function fillReceiveTable(g) {
+      const tbody = $('#receive-table');
+      const count = $('#receive-count');
+      const arr = g.arr || [];
+      count.textContent = `${fmt(arr.length)} bản ghi`;
+      const limit = 100;
+      const head = 10;
+      const tail = 10;
+      if (arr.length<=limit) {
+        tbody.innerHTML = arr.map((s,i)=>`
+          <tr><td>${i+1}</td><td><span class="code">${s}</span></td><td>${receiveState.type}</td></tr>
+        `).join('');
+      } else {
+        const first = arr.slice(0, head).map((s,i)=>`
+          <tr><td>${i+1}</td><td><span class="code">${s}</span></td><td>${receiveState.type}</td></tr>
+        `).join('');
+        const dots = `<tr><td colspan="3" class="text-center text-muted">… ẩn bớt ${fmt(arr.length-head-tail)} bản ghi …</td></tr>`;
+        const last = arr.slice(-tail).map((s,i)=>`
+          <tr><td>${arr.length-tail+i+1}</td><td><span class="code">${s}</span></td><td>${receiveState.type}</td></tr>
+        `).join('');
+        tbody.innerHTML = first + dots + last;
+      }
+    }
+    function renderReceiveHistory() {
+      const tbody = $('#receive-history');
+      tbody.innerHTML = receiveHistory.slice(0,10).map(h=>`
+        <tr><td>${h.time.toLocaleString('vi-VN')}</td><td>${h.type}</td><td>${fmt(h.qty)}</td><td><span class="code">${h.start}</span></td><td><span class="code">${h.end}</span></td></tr>
+      `).join('');
+    }
+    function renderReceive() {
+      renderReceiveOnce();
+      renderReceiveHistory();
+    }
+
+    // --- Issue render ---
+    function renderIssue() {
+      const tbody = $('#issue-body');
+      if (tbody.dataset.rendered) return;
+      tbody.innerHTML = issueRows.map(r=> `
+        <tr>
+          <td class="fw-semibold">${r.id}</td>
+          <td>${r.donvi}</td>
+          <td>${r.loai}</td>
+          <td><span class="code">${r.daitu}</span></td>
+          <td><span class="code">${r.daiden}</span></td>
+          <td>${fmt(r.soluong)}</td>
+          <td>${r.trangthai==='Chờ xuất'?'<span class="pill pill-amber">Chờ xuất</span>':'<span class="pill">Đã xuất</span>'}</td>
+          <td class="text-end">
+            <button class="btn btn-link p-0" data-act="open-handover-modal">Tạo Phiếu bàn giao →</button>
+          </td>
+        </tr>
+      `).join('');
+      tbody.dataset.rendered = '1';
+
+      // Nút In phiếu ở header
+      const printBtn = $('#btn-handover-print');
+      if (printBtn) {
+        printBtn.onclick = openHandoverModal;
+      }
+      // Nút tạo phiếu trong từng dòng
+      tbody.onclick = (e)=>{
+        const btn = e.target.closest('[data-act="open-handover-modal"]');
+        if (btn) openHandoverModal();
+      };
+    }
+
+    // --- Handover render + modal helper ---
+    function getDefaultHandoverInfo(){
+      return {
+        sophieu: 'BG-DX-24091',
+        ngay: new Date().toLocaleDateString('vi-VN'),
+        nguoiGui: { ten: 'Trần Thủ Kho', capbac: 'Đại úy' },
+        nguoiNhan: { ten: 'Nguyễn Văn A', capbac: 'Thượng úy' },
+        donvi: 'CA Hà Nội',
+        items: [ { loai:'Hộ chiếu', dari:'HP-000100', den:'HP-001599', sl:1500 } ],
+      };
+    }
+    function getHandoverHtml(info){
+      return `
+        <div class="mx-auto" style="max-width:900px">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="fw-semibold">CỤC QUẢN LÝ XNC – A08</div>
+              <div class="small text-muted">Bộ Công An</div>
+            </div>
+            <div class="text-end">
+              <div class="small text-muted">Số phiếu</div>
+              <div class="fw-semibold fs-6">${info.sophieu}</div>
+              <div class="small">Ngày: ${info.ngay}</div>
+            </div>
+          </div>
+
+          <h2 class="text-center fs-5 fw-bold my-3">PHIẾU BÀN GIAO ẤN PHẨM TRẮNG</h2>
+
+          <div class="row g-3 small">
+            <div class="col-sm-6">
+              <div><span class="text-muted">Người gửi:</span> <span class="fw-semibold">${info.nguoiGui.ten} (${info.nguoiGui.capbac})</span></div>
+              <div><span class="text-muted">Đơn vị nhận:</span> <span class="fw-semibold">${info.donvi}</span></div>
+            </div>
+            <div class="col-sm-6">
+              <div><span class="text-muted">Người nhận:</span> <span class="fw-semibold">${info.nguoiNhan.ten} (${info.nguoiNhan.capbac})</span></div>
+              <div class="text-muted">Liên hệ: <span class="fw-semibold">0901 234 567</span></div>
+            </div>
+          </div>
+
+          <div class="my-3 table-responsive">
+            <table class="table table-sm">
+              <thead class="text-muted"><tr><th>Loại ấn phẩm</th><th>Dải seri từ</th><th>Dải seri đến</th><th>SL</th></tr></thead>
+              <tbody>
+                ${info.items.map(it=>`
+                  <tr><td>${it.loai}</td><td><span class="code">${it.dari}</span></td><td><span class="code">${it.den}</span></td><td>${fmt(it.sl)}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="row g-4 mt-4">
+            <div class="col-sm-6 text-center">
+              <div class="fw-semibold">Người gửi</div>
+              <div class="small text-muted">(Ký, ghi rõ họ tên)</div>
+              <div style="height:80px"></div>
+              <div class="fw-semibold">${info.nguoiGui.ten}</div>
+            </div>
+            <div class="col-sm-6 text-center">
+              <div class="fw-semibold">Người nhận</div>
+              <div class="small text-muted">(Ký, ghi rõ họ tên)</div>
+              <div style="height:80px"></div>
+              <div class="fw-semibold">${info.nguoiNhan.ten}</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center small mt-3">
+            <div class="text-muted">QR tra cứu: <span class="code">${info.sophieu}</span></div>
+          </div>
+        </div>
+      `;
+    }
+    function renderHandover() {
+      const info = getDefaultHandoverInfo();
+      const root = $('#handover-print');
+      if (root.dataset.rendered) return;
+      root.innerHTML = getHandoverHtml(info);
+      root.dataset.rendered = '1';
+    }
+    function openHandoverModal(){
+      const info = getDefaultHandoverInfo();
+      $('#handover-modal-body').innerHTML = getHandoverHtml(info);
+      const modal = bootstrap.Modal.getOrCreateInstance($('#handoverModal'));
+      modal.show();
+    }
+
+    // --- Instant report render ---
+    function renderInstant() {
+      const inv = $('#instant-inventory');
+      if (!inv.dataset.rendered) {
+        const max = Math.max(...instantData.map(d=>Math.max(d.ton, d.cucton)));
+        inv.innerHTML = instantData.map(d=> `
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">${d.name}</span><span class="text-muted">${fmt(d.ton)}</span></div>
+            <div class="bg-body-secondary rounded-pill overflow-hidden" style="height:12px"><div class="bg-success" style="width:${d.ton/max*100}% ;height:12px"></div></div>
+            <div class="small mt-1">Tồn tại Cục: <span class="fw-semibold">${fmt(d.cucton)}</span></div>
+          </div>
+        `).join('');
+        inv.dataset.rendered = '1';
+      }
+
+      const ontime = $('#instant-ontime');
+      if (!ontime.dataset.rendered) {
+        const arr = [{m:'5',p:0.86},{m:'6',p:0.90},{m:'7',p:0.88},{m:'8',p:0.93}];
+        ontime.innerHTML = arr.map(x=> `
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div style="width:40px">Th${x.m}</div>
+            <div class="flex-fill bg-body-secondary rounded-pill overflow-hidden" style="height:12px"><div class="bg-info" style="width:${x.p*100}% ;height:12px"></div></div>
+            <div style="width:48px" class="text-end small">${Math.round(x.p*100)}%</div>
+          </div>
+        `).join('');
+        ontime.dataset.rendered = '1';
+      }
+
+      const late = $('#instant-late');
+      if (!late.dataset.rendered) {
+        ['Bắc Ninh','Hà Tĩnh','Đồng Nai','Bình Định'].forEach(x=>{
+          const li = document.createElement('li');
+          li.className = 'd-flex justify-content-between border-bottom py-2';
+          li.innerHTML = `<span>${x}</span><span class="pill pill-rose">Quá hạn</span>`;
+          late.appendChild(li);
+        });
+        late.dataset.rendered = '1';
+      }
+    }
+
+    // --- Forecast render ---
+    const forecastRows = [
+      { loai:'Hộ chiếu', goiY:12000, dexuat:12000 },
+      { loai:'Giấy phép', goiY:6000, dexuat:5500 },
+      { loai:'Thẻ kiểm soát', goiY:3500, dexuat:3600 },
+    ];
+    function renderForecast() {
+      const tbody = $('#forecast-table tbody');
+      if (tbody.dataset.rendered) return;
+      tbody.innerHTML = forecastRows.map((r,idx)=>{
+        const diff = r.dexuat - r.goiY;
+        const badge = diff===0
+          ? `<span class="pill pill-slate">0</span>`
+          : (diff>0 ? `<span class="pill pill-amber">${fmt(diff)}</span>` : `<span class="pill">${fmt(diff)}</span>`);
+        return `
+          <tr>
+            <td class="fw-semibold">${r.loai}</td>
+            <td>${fmt(r.goiY)}</td>
+            <td><input type="number" class="form-control form-control-sm" style="width:160px" value="${r.dexuat}" data-idx="${idx}" /></td>
+            <td class="diff-cell" data-idx="${idx}">${badge}</td>
+          </tr>
+        `;
+      }).join('');
+      // Bind changes
+      $$('#forecast-table input[type="number"]').forEach(inp=>{
+        inp.addEventListener('input', e=>{
+          const i = +e.target.dataset.idx;
+          const v = parseInt(e.target.value||'0');
+          forecastRows[i].dexuat = v;
+          const diff = v - forecastRows[i].goiY;
+          const cell = $(`.diff-cell[data-idx="${i}"]`);
+          cell.innerHTML = diff===0
+            ? `<span class="pill pill-slate">0</span>`
+            : (diff>0 ? `<span class="pill pill-amber">${fmt(diff)}</span>` : `<span class="pill">${fmt(diff)}</span>`);
+        });
+      });
+      tbody.dataset.rendered = '1';
+    }
+
+    // --- Admin / Tests render ---
+    function renderAdmin() {
+      const body = $('#self-tests-body');
+      if (body.dataset.rendered) return;
+      const results = runSelfTests();
+      const pass = results.filter(r=>r.ok).length;
+      $('#self-tests-sub').textContent = `Kết quả: ${pass}/${results.length} PASS`;
+      body.innerHTML = results.map(r=>`
+        <tr>
+          <td class="fw-semibold">${r.id}</td>
+          <td>${r.desc}</td>
+          <td>${r.ok?'<span class="text-success fw-semibold">PASS</span>':'<span class="text-danger fw-semibold">FAIL</span>'}</td>
+          <td class="text-muted">${r.error||''}</td>
+        </tr>
+      `).join('');
+      body.dataset.rendered = '1';
+    }
+
+    /* === EFFECTS BOOSTER JS: ripple + reveal on scroll === */
+    (function enableRipples(){
+      document.addEventListener('click', (e)=>{
+        const btn = e.target.closest('.btn');
+        if(!btn) return;
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        const rect = btn.getBoundingClientRect();
+        r.style.left = (e.clientX - rect.left) + 'px';
+        r.style.top = (e.clientY - rect.top) + 'px';
+        btn.appendChild(r);
+        r.addEventListener('animationend', ()=> r.remove());
+      });
+    })();
+    (function revealOnScroll(){
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){
+            en.target.classList.add('animate');
+            en.target.style.animationName = 'fadeUp';
+            io.unobserve(en.target);
+          }
+        });
+      }, {threshold: .08});
+      const watch = ()=> $$('.card-soft').forEach(c=> io.observe(c));
+      watch();
+      setInterval(watch, 800);
+    })();
+
+    // --- ROLE HANDLING ---
+    function applyRole(roleKey){
+      currentRole = roleKey;
+      // Set label
+      $('#roleDropdown').textContent = ROLES[roleKey].label;
+
+      // Sidebar: ẩn/hiện theo tabs cho phép
+      const allowed = ROLES[roleKey].tabs;
+      $$('.sidebar .nav-btn').forEach(btn=>{
+        const tab = btn.dataset.tab;
+        btn.classList.toggle('d-none', !allowed.includes(tab));
+      });
+
+      // Nếu tab hiện tại không hợp lệ -> chuyển sang tab đầu tiên hợp lệ
+      const firstAllowed = allowed[0];
+      setActiveTab(firstAllowed);
+
+      // Cập nhật bảng "Đề xuất của tôi" theo quyền
+      if ($('#tab-myreq') && $('#tab-myreq').classList.contains('d-none')) {
+        // không ở tab myreq; render khi người dùng mở
+      }
+    }
+
+    // --- Init ---
+    function renderAllStaticOnce() {
+      // Sidebar click
+      $$('.sidebar .nav-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const key = btn.dataset.tab;
+          // Chặn chuyển tab nếu không thuộc quyền hiện tại
+          if (!ROLES[currentRole].tabs.includes(key)) return;
+          setActiveTab(key);
+        });
+      });
+
+      // Dropdown role events
+      $$('.dropdown-item[data-role]').forEach(item=>{
+        item.addEventListener('click', (e)=>{
+          e.preventDefault();
+          const r = item.dataset.role;
+          applyRole(r);
+        });
+      });
+
+      // Default: Quyền Tài khoản kho
+      applyRole('warehouse');
+    }
+    renderAllStaticOnce();
+  </script>
+</body>
+</html>
